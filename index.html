@@ -526,12 +526,18 @@ a:hover{color:#b9cffa}
 </sc-for>
 </div>
 <div style="display:flex;flex-direction:column;gap:10px;padding:0 20px 20px">
-<div style="font-size:13px;font-weight:600">Color: {{ colorName }}</div>
-<div style="display:flex;gap:10px;margin-bottom:6px">
-<sc-for list="{{ colors }}" as="c" hint-placeholder-count="3">
-<button onClick="{{ c.select }}" aria-label="{{ c.name }}" aria-pressed="{{ c.on }}" style="width:44px;height:44px;border:2px solid {{ c.ring }};background:#fff;padding:4px;cursor:pointer">
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:6px">
+<sc-for list="{{ buyRows }}" as="r" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<div style="font-size:13px;font-weight:600">{{ r.label }}: {{ r.name }}</div>
+<div style="display:flex;gap:10px">
+<sc-for list="{{ r.sw }}" as="c" hint-placeholder-count="3">
+<button onClick="{{ c.pick }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.on }}" style="width:44px;height:44px;border:2px solid {{ c.ring }};background:#fff;padding:4px;cursor:pointer">
 <span style="display:block;width:100%;height:100%;background:{{ c.hex }}"></span>
 </button>
+</sc-for>
+</div>
+</div>
 </sc-for>
 </div>
 <a class="btn btn-primary" href="{{ buyUrl }}" onClick="{{ goCart }}" style="padding:16px 20px;font-size:17px;justify-content:space-between;min-height:44px"><span>Ir al carrito — {{ buyTotal }}</span><span>→</span></a>
@@ -805,19 +811,25 @@ class Component extends DCLogic {
         const fmt = v => (v = Math.round(v * 100) / 100, '$' + v.toLocaleString('es-AR', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }));
         const P = 85000, q = this.state.buyQty || 1;
         // cada color tiene su propio link de carrito en Tiendanube (el número final es la cantidad)
-        const cartUrl = 'https://starkband.mitiendanube.com/cart-link/' + colors[this.state.color || 0].cart + '-' + q;
+        // cada pulsera puede tener su color; se arma un solo link con todos: id-cantidad,id-cantidad
+        const c0 = this.state.color || 0, cols = (this.state.buyCols || [c0, c0, c0]).slice(0, q);
+        const cartUrl = 'https://starkband.mitiendanube.com/cart-link/' + colors.map((c, j) => [c.cart, cols.filter(x => x === j).length]).filter(x => x[1] > 0).map(x => x[0] + '-' + x[1]).join(',');
+        const colorsTxt = colors.map((c, j) => [c.name, cols.filter(x => x === j).length]).filter(x => x[1] > 0).map(x => x[1] + ' ' + x[0]).join(', ');
         // t3: % que cobra Tiendanube sobre el total al llevar 3 (si está, manda ese precio)
         const total = k => ev ? [P, P * (2 - ev.d2), ev.t3 ? P * 3 * (1 - ev.t3) : P * (3 - ev.d2 - ev.d3)][k - 1] : P * k;
         const saves = ev ? ['', 'Ahorrás ' + fmt(P * ev.d2) + ' · 2da al ' + pct(ev.d2), 'Ahorrás ' + fmt(P * 3 - total(3)) + ' · 2da al ' + Math.round(ev.d2 * 100) + '% + 3ra al ' + pct(ev.d3)] : ['', '', ''];
         const close = () => { this.setState({ buyOpen: false }); document.body.style.overflow = ''; };
         return {
           buyOpen: !!this.state.buyOpen,
-          openBuy: e => { e.preventDefault(); if (window.fbq) fbq('trackCustom', 'ClickComprar'); this.setState({ buyOpen: true, buyQty: 1, menu: false }); document.body.style.overflow = 'hidden'; },
+          openBuy: e => { e.preventDefault(); if (window.fbq) fbq('trackCustom', 'ClickComprar'); this.setState(s => ({ buyOpen: true, buyQty: 1, buyCols: [s.color || 0, s.color || 0, s.color || 0], menu: false })); document.body.style.overflow = 'hidden'; },
           closeBuy: close, closeBuyBg: e => { if (e.target === e.currentTarget) close(); },
           buyOpts: [1, 2, 3].map(k => ({ label: k === 1 ? '1 pulsera' : k + ' pulseras', price: fmt(total(k)), old: k > 1 && cyberOn ? fmt(P * k) : '', save: saves[k - 1], badge: k === 2 && cyberOn, on: q === k ? 'true' : 'false', ring: q === k ? '#1f62d8' : 'var(--color-divider)', bg: q === k ? '#0d2247' : 'transparent', pick: () => this.setState({ buyQty: k }) })),
+          buyRows: cols.map((ci, i) => ({ label: q === 1 ? 'Color' : 'Pulsera ' + (i + 1), name: colors[ci].name,
+            sw: colors.map((c, j) => ({ name: c.name, hex: c.hex, aria: (q === 1 ? 'Color' : 'Pulsera ' + (i + 1)) + ': ' + c.name, ring: ci === j ? '#1f62d8' : 'transparent', on: ci === j ? 'true' : 'false',
+              pick: () => this.setState(s => { const a = (s.buyCols || [c0, c0, c0]).slice(); a[i] = j; return { buyCols: a }; }) })) })),
           buyUrl: cartUrl,
           buyTotal: fmt(total(q)),
-          goCart: e => { const url = cartUrl; if (!window.fbq) return; e.preventDefault(); fbq('trackCustom', 'IrAlCarrito', { cantidad: q, color: colors[this.state.color || 0].name, value: total(q), currency: 'ARS' }); setTimeout(() => { window.location.href = url; }, 300); },
+          goCart: e => { const url = cartUrl; if (!window.fbq) return; e.preventDefault(); fbq('trackCustom', 'IrAlCarrito', { cantidad: q, colores: colorsTxt, value: total(q), currency: 'ARS' }); setTimeout(() => { window.location.href = url; }, 300); },
           buyCuotas: (cyberOn ? '6 cuotas sin interés de ' + fmt(Math.round(total(q) / 6 * 100) / 100) + ' con tarjetas adheridas' : '6 cuotas sin interés de ' + fmt(Math.round(total(q) / 6 * 100) / 100)) + ' · o ' + fmt(total(q) * 0.95) + ' por transferencia (5% OFF)'
         };
       })(),
@@ -836,7 +848,7 @@ class Component extends DCLogic {
           cySubmit: e => { e.preventDefault(); this.cySave(); },
           cyCopyTxt: this.state.cyCopied ? '¡Copiado!' : 'Copiar',
           cyCopy: () => { try { navigator.clipboard.writeText(code); } catch (_) {} this.setState({ cyCopied: true }); },
-          cyBuy: () => { this.setState({ cyStep: 0, buyOpen: true, buyQty: 1 }); document.body.style.overflow = 'hidden'; }
+          cyBuy: () => { this.setState(s => ({ cyStep: 0, buyOpen: true, buyQty: 1, buyCols: [s.color || 0, s.color || 0, s.color || 0] })); document.body.style.overflow = 'hidden'; }
         };
       })(),
       cyberOn, cyberOff: !cyberOn, cyberCountdown: this._cyberCd,
