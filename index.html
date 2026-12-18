@@ -101,7 +101,7 @@ a:hover{color:#b9cffa}
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;padding:14px 20px;border-top:2px solid #2e2e2e">
 <span style="font-size:12px;font-weight:800;letter-spacing:0.16em;color:{{ evAccent }}">TERMINA EN</span>
 {{ cyberCountdown }}
-<span style="font-size:13px;opacity:0.85">6 cuotas sin interés con tarjetas adheridas</span>
+<span style="font-size:13px;opacity:0.85">Hasta 6 cuotas sin interés con tarjetas adheridas</span>
 </div>
 </section>
 </sc-if>
@@ -147,7 +147,7 @@ a:hover{color:#b9cffa}
 <p style="font-size:18px;line-height:1.5;margin:0;text-wrap:pretty">Medí tu sueño, tu recuperación y tu esfuerzo todo el día, sin distracciones. La pulsera toma los datos y la app te dice qué hacer con ellos.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
 <a class="btn btn-primary" href="https://starkband.mitiendanube.com/cart-link/1662239275-1" onClick="{{ openBuy }}" style="padding:14px 20px;font-size:16px;min-width:220px;justify-content:space-between">Comprar — $85.000 <span>→</span></a>
-<div style="font-size:13px;line-height:1.35">5% OFF por transferencia<br><sc-if value="{{ cyberOff }}" hint-placeholder-val="{{ false }}">o 6 cuotas sin interés</sc-if><sc-if value="{{ cyberOn }}" hint-placeholder-val="{{ true }}">o <strong>6 cuotas sin interés</strong> de $14.166,67</sc-if></div>
+<div style="font-size:13px;line-height:1.35">5% OFF por transferencia<br><sc-if value="{{ cyberOff }}" hint-placeholder-val="{{ false }}">o hasta 6 cuotas sin interés</sc-if><sc-if value="{{ cyberOn }}" hint-placeholder-val="{{ true }}">o <strong>hasta 6 cuotas sin interés</strong> de $14.166,67</sc-if></div>
 </div>
 </div>
 </div><div style="display:flex;align-items:center;justify-content:center;min-height:420px">
@@ -333,8 +333,8 @@ a:hover{color:#b9cffa}
 <div style="display:flex;flex-direction:column;font-size:14px"><s style="opacity:0.55">$94.444</s><span style="color:var(--color-accent-700);font-weight:600">10% OFF en la web</span></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;font-size:15px">
-<sc-if value="{{ cyberOff }}" hint-placeholder-val="{{ false }}"><div>o <strong>6 cuotas sin interés</strong></div></sc-if>
-<sc-if value="{{ cyberOn }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="background:#0a0a0a;color:{{ evAccent }};font-size:11px;font-weight:800;letter-spacing:0.12em;padding:4px 8px">{{ evNameUp }}</span><span>o <strong>6 cuotas sin interés de $14.166,67</strong></span></div></sc-if>
+<sc-if value="{{ cyberOff }}" hint-placeholder-val="{{ false }}"><div>o <strong>hasta 6 cuotas sin interés</strong></div></sc-if>
+<sc-if value="{{ cyberOn }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="background:#0a0a0a;color:{{ evAccent }};font-size:11px;font-weight:800;letter-spacing:0.12em;padding:4px 8px">{{ evNameUp }}</span><span>o <strong>hasta 6 cuotas sin interés de $14.166,67</strong></span></div></sc-if>
 <div>o <strong>$80.750 por transferencia</strong> <span style="color:var(--color-accent-700);font-weight:600">(5% OFF)</span></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--color-divider);padding-top:20px">
@@ -355,7 +355,7 @@ a:hover{color:#b9cffa}
 <a class="btn btn-primary" href="https://starkband.mitiendanube.com/cart-link/1662239275-1" onClick="{{ openBuy }}" style="padding:16px 20px;font-size:17px;justify-content:space-between">Comprar ahora <span>→</span></a>
 <sc-if value="{{ cyberOn }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:6px;background:#0a0a0a;color:#f5f5f5;padding:14px 16px;font-size:13px;line-height:1.4">
-<div><strong style="color:{{ evAccent }}">{{ evName }}:</strong> 6 cuotas sin interés con tarjetas adheridas · {{ evPromo }}</div>
+<div><strong style="color:{{ evAccent }}">{{ evName }}:</strong> hasta 6 cuotas sin interés con tarjetas adheridas · {{ evPromo }}</div>
 </div>
 </sc-if>
 </div>
@@ -467,7 +467,7 @@ a:hover{color:#b9cffa}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));background:#0d2247;border-bottom:2px solid rgba(242,244,247,0.18)">
 <div style="padding:24px;display:flex;align-items:center;gap:14px;border-right:2px solid rgba(242,244,247,0.18)"><span style="font-size:32px">🚚</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">Envío gratis</div><div style="font-size:13px;opacity:0.75">A todo el país</div></div></div>
 <div style="padding:24px;display:flex;align-items:center;gap:14px;border-right:2px solid rgba(242,244,247,0.18)"><span style="font-size:32px">🛡️</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">30 días de garantía</div><div style="font-size:13px;opacity:0.75">10 días si ya la usaste</div></div></div>
-<div style="padding:24px;display:flex;align-items:center;gap:14px;border-right:2px solid rgba(242,244,247,0.18)"><span style="font-size:32px">💳</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">{{ cuotasN }} cuotas sin interés</div><div style="font-size:13px;opacity:0.75">Pagá como quieras</div></div></div>
+<div style="padding:24px;display:flex;align-items:center;gap:14px;border-right:2px solid rgba(242,244,247,0.18)"><span style="font-size:32px">💳</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">Hasta {{ cuotasN }} cuotas sin interés</div><div style="font-size:13px;opacity:0.75">Pagá como quieras</div></div></div>
 <div style="padding:24px;display:flex;align-items:center;gap:14px"><span style="font-size:32px">🔥</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">10% OFF en la web</div><div style="font-size:13px;opacity:0.75">Comprando online</div></div></div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
@@ -740,7 +740,7 @@ class Component extends DCLogic {
       ['Producto', '¿Es resistente al agua?', 'Sí. Podés usarla en la ducha y mientras entrenás sin sacártela.'],
       ['Producto', '¿Cuánto dura la batería?', 'Tiene batería de larga duración para que la uses varios días, incluso de noche, sin estar cargándola todo el tiempo.'],
       ['Producto', '¿Por qué no tiene pantalla?', 'Para que no te distraiga. La pulsera mide todo el día y ves tus datos en la app cuando quieras.'],
-      ['Compra', '¿Cómo pago?', 'En nuestra tienda online, con 10% OFF o en ' + '6 cuotas sin interés.'],
+      ['Compra', '¿Cómo pago?', 'En nuestra tienda online, con 10% OFF o hasta en 6 cuotas sin interés.'],
       ['Envío y garantía', '¿Hacen envíos a todo el país?', 'Sí, el envío es gratis a toda Argentina.'],
       ['Envío y garantía', '¿Qué pasa si no me convence?', 'Tenés 30 días de garantía. Si ya la usaste, tenés 10 días para devolverla.']
     ];
@@ -765,7 +765,7 @@ class Component extends DCLogic {
     const cyberOn = !!ev;
     const pct = x => Math.round(x * 100) + '% OFF';
     const evPromo = ev ? '2da pulsera al ' + pct(ev.d2) + ' · 3ra al ' + pct(ev.d3) : '';
-    const msgs = ev ? [ev.name.toUpperCase() + ' · Hasta ' + ev.max + ' OFF', '6 cuotas sin interés', evPromo, '10% OFF comprando en la web', 'Envío gratis a todo el país', '30 días de garantía'] : ['10% OFF comprando en la web', '6 cuotas sin interés', 'Envío gratis a todo el país', '30 días de garantía'];
+    const msgs = ev ? [ev.name.toUpperCase() + ' · Hasta ' + ev.max + ' OFF', 'Hasta 6 cuotas sin interés', evPromo, '10% OFF comprando en la web', 'Envío gratis a todo el país', '30 días de garantía'] : ['10% OFF comprando en la web', 'Hasta 6 cuotas sin interés', 'Envío gratis a todo el país', '30 días de garantía'];
     const evKey = ev ? ev.id : 'none';
     if (this._evKey !== evKey) { this._evKey = evKey; this._marquee = null; this._cyberCd = ev ? React.createElement(CyberCountdown, { key: ev.id, end: ev.end, accent: ev.accent, onEnd: () => this.forceUpdate() }) : null; }
     const group = k => h('div', { key: k, style: { display: 'flex', gap: 48, paddingRight: 48, flex: 'none' } },
@@ -830,7 +830,7 @@ class Component extends DCLogic {
           buyUrl: cartUrl,
           buyTotal: fmt(total(q)),
           goCart: e => { const url = cartUrl; if (!window.fbq) return; e.preventDefault(); fbq('trackCustom', 'IrAlCarrito', { cantidad: q, colores: colorsTxt, value: total(q), currency: 'ARS' }); setTimeout(() => { window.location.href = url; }, 300); },
-          buyCuotas: (cyberOn ? '6 cuotas sin interés de ' + fmt(Math.round(total(q) / 6 * 100) / 100) + ' con tarjetas adheridas' : '6 cuotas sin interés de ' + fmt(Math.round(total(q) / 6 * 100) / 100)) + ' · o ' + fmt(total(q) * 0.95) + ' por transferencia (5% OFF)'
+          buyCuotas: (cyberOn ? 'Hasta 6 cuotas sin interés de ' + fmt(Math.round(total(q) / 6 * 100) / 100) + ' con tarjetas adheridas' : 'Hasta 6 cuotas sin interés de ' + fmt(Math.round(total(q) / 6 * 100) / 100)) + ' · o ' + fmt(total(q) * 0.95) + ' por transferencia (5% OFF)'
         };
       })(),
       ...(() => {
@@ -854,7 +854,7 @@ class Component extends DCLogic {
       cyberOn, cyberOff: !cyberOn, cyberCountdown: this._cyberCd,
       evName: ev ? ev.name : '', evNameUp: ev ? ev.name.toUpperCase() : '', evAccent: ev ? ev.accent : '#c6ff3d', evPromo,
       evWeb: ev ? ev.web : '', evMob: ev ? ev.mob : '',
-      evAria: ev ? ev.name + ' STARK: hasta ' + ev.max + ' OFF. ' + evPromo + '. 10% OFF en la web, 5% OFF extra por transferencia, 6 cuotas sin interés. Comprar ahora' : '', cuotasN: 6,
+      evAria: ev ? ev.name + ' STARK: hasta ' + ev.max + ' OFF. ' + evPromo + '. 10% OFF en la web, 5% OFF extra por transferencia, hasta 6 cuotas sin interés. Comprar ahora' : '', cuotasN: 6,
       ...gal, colors, colorName: colors[this.state.color].name, faqs, faqCats,
       stats: [
         { icon: '⏱️', big: 'Monitoreo 24/7', small: 'Día y noche' },
