@@ -270,11 +270,11 @@ a:hover{color:#b9cffa}
 </div>
 <div style="font-family:'JetBrains Mono',monospace;font-size:15px;opacity:0.8;max-width:340px">Creadores y deportistas que ya entrenan con STARK. Deslizá para ver más →</div>
 </div>
-<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 24px;scrollbar-width:thin">
+<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;padding:0 24px 24px;scrollbar-width:thin">
 <sc-for list="{{ reels }}" as="r" hint-placeholder-count="6">
 <div style="flex:0 0 auto;width:min(82vw,328px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px">
-<div style="background:#fff;border:2px solid var(--color-divider);overflow:hidden;height:560px">
-<iframe src="{{ r.src }}" title="{{ r.title }}" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; picture-in-picture" style="border:0;width:100%;height:100%;display:block"></iframe>
+<div style="background:#fff;border:2px solid var(--color-divider);overflow:hidden;height:512px">
+<iframe src="{{ r.src }}" title="{{ r.title }}" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; picture-in-picture" style="border:0;width:100%;height:600px;display:block"></iframe>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
 <a href="{{ r.profile }}" target="_blank" rel="noopener" style="font-weight:700;font-size:15px;color:var(--color-text);text-decoration:none">{{ r.handle }}</a>
