@@ -262,6 +262,32 @@ a:hover{color:#b9cffa}
 </div>
 </section>
 
+<section id="videos" data-screen-label="Videos" style="border-bottom:2px solid var(--color-divider);background:#151920">
+<div style="padding:56px 24px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent-700)">[ STARK en acción ]</div>
+<h2 style="font-size:clamp(36px,5.5vw,72px);letter-spacing:-0.035em;line-height:0.95;margin:0">Mirá cómo<br><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.01em;color:var(--color-accent-700)">la usan.</span></h2>
+</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:15px;opacity:0.8;max-width:340px">Creadores y deportistas que ya entrenan con STARK. Deslizá para ver más →</div>
+</div>
+<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 24px;scrollbar-width:thin">
+<sc-for list="{{ reels }}" as="r" hint-placeholder-count="6">
+<div style="flex:0 0 auto;width:min(82vw,328px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px">
+<div style="background:#fff;border:2px solid var(--color-divider);overflow:hidden;height:560px">
+<iframe src="{{ r.src }}" title="{{ r.title }}" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; picture-in-picture" style="border:0;width:100%;height:100%;display:block"></iframe>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<a href="{{ r.profile }}" target="_blank" rel="noopener" style="font-weight:700;font-size:15px;color:var(--color-text);text-decoration:none">{{ r.handle }}</a>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;padding:4px 8px;background:{{ r.tagBg }};color:#fff">{{ r.tag }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="padding:0 24px 48px">
+<a class="btn btn-primary" href="https://starkband.mitiendanube.com/cart-link/1662239275-1" onClick="{{ openBuy }}" style="padding:16px 20px;font-size:17px;justify-content:space-between;max-width:320px">Quiero la mía <span>→</span></a>
+</div>
+</section>
+
 <section id="precio" data-screen-label="Precio" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-bottom:2px solid var(--color-divider)">
 <div style="display:flex;flex-direction:column;border-right:2px solid var(--color-divider);min-width:0">
 <div onTouchStart="{{ gTouchStart }}" onTouchEnd="{{ gTouchEnd }}" style="position:relative;overflow:hidden;width:100%;aspect-ratio:1/1;background:#0b1424;touch-action:pan-y">
@@ -856,6 +882,11 @@ class Component extends DCLogic {
       evWeb: ev ? ev.web : '', evMob: ev ? ev.mob : '',
       evAria: ev ? ev.name + ' STARK: hasta ' + ev.max + ' OFF. ' + evPromo + '. 10% OFF en la web, 5% OFF extra por transferencia, hasta 6 cuotas sin interés. Comprar ahora' : '', cuotasN: 6,
       ...gal, colors, colorName: colors[this.state.color].name, faqs, faqCats,
+      // Reels de Instagram (por ahora embebidos desde Instagram; no se suben los videos a la web)
+      reels: [
+        ['DfzsrhTJ017', 'isao.fitness'], ['DeNDrrBp6ls', 'maxi.cartazo'], ['DfI5yWJNuf8', 'stark.ecom'],
+        ['DdaOrVINE7z', '_roo.taborda'], ['Df-sWgkh061', 'stark.ecom'], ['DgIXtCfJZEb', 'isao.fitness']
+      ].map(([id, u]) => ({ src: 'https://www.instagram.com/reel/' + id + '/embed', title: 'Reel de @' + u + ' con la pulsera STARK', handle: '@' + u, profile: 'https://www.instagram.com/' + u + '/', tag: u === 'stark.ecom' ? 'STARK' : 'Creador', tagBg: u === 'stark.ecom' ? '#2f6fe4' : '#0d2247' })),
       stats: [
         { icon: '⏱️', big: 'Monitoreo 24/7', small: 'Día y noche' },
         { icon: '📵', big: 'Sin pantallas', small: 'Cero distracciones' },
