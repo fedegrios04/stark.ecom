@@ -13,7 +13,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1327695059340345');
 fbq('track', 'PageView');
-fbq('track', 'ViewContent', { content_name: 'Pulsera inteligente STARK', content_type: 'product', value: 85000, currency: 'ARS' });
+fbq('track', 'ViewContent', { content_name: 'Pulsera inteligente STARK', content_type: 'product', value: 99900, currency: 'ARS' });
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1327695059340345&ev=PageView&noscript=1"/></noscript>
 <!-- Fin Meta Pixel -->
@@ -148,8 +148,8 @@ a:hover{color:#b9cffa}
 <div style="display:flex;flex-direction:column;gap:24px;max-width:460px">
 <p style="font-size:18px;line-height:1.5;margin:0;text-wrap:pretty">Medí tu sueño, tu recuperación y tu esfuerzo todo el día, sin distracciones. La pulsera toma los datos y la app te dice qué hacer con ellos.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-<a class="btn btn-primary" href="https://starkband.mitiendanube.com/cart-link/1662239275-1" onClick="{{ openBuy }}" style="padding:14px 20px;font-size:16px;min-width:220px;justify-content:space-between">Comprar — $85.000 <span>→</span></a>
-<div style="font-size:13px;line-height:1.35">5% OFF por transferencia<br><sc-if value="{{ cyberOff }}" hint-placeholder-val="{{ false }}">o hasta 6 cuotas sin interés</sc-if><sc-if value="{{ cyberOn }}" hint-placeholder-val="{{ true }}">o <strong>hasta 6 cuotas sin interés</strong> de $14.166,67</sc-if></div>
+<a class="btn btn-primary" href="https://starkband.mitiendanube.com/cart-link/1662239275-1" onClick="{{ openBuy }}" style="padding:14px 20px;font-size:16px;min-width:220px;justify-content:space-between">Comprar — $99.900 <span>→</span></a>
+<div style="font-size:13px;line-height:1.35">5% OFF por transferencia<br><sc-if value="{{ cyberOff }}" hint-placeholder-val="{{ false }}">o hasta 6 cuotas sin interés</sc-if><sc-if value="{{ cyberOn }}" hint-placeholder-val="{{ true }}">o <strong>hasta 6 cuotas sin interés</strong> de $16.650</sc-if></div>
 </div>
 </div>
 </div><div style="display:flex;align-items:center;justify-content:center;min-height:420px">
@@ -374,13 +374,13 @@ a:hover{color:#b9cffa}
 <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent-700);font-weight:600">Pago único · Sin membresía</div>
 <h2 style="font-size:clamp(32px,4.5vw,56px);letter-spacing:-0.03em;margin:0">STARK Pulsera Inteligente</h2>
 <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap">
-<div style="font-family:var(--font-heading);font-weight:800;font-size:56px;letter-spacing:-0.03em;line-height:1">$85.000</div>
-<div style="display:flex;flex-direction:column;font-size:14px"><s style="opacity:0.55">$94.444</s><span style="color:var(--color-accent-700);font-weight:600">10% OFF en la web</span></div>
+<div style="font-family:var(--font-heading);font-weight:800;font-size:56px;letter-spacing:-0.03em;line-height:1">$99.900</div>
+<div style="display:flex;flex-direction:column;font-size:14px"><s style="opacity:0.55">$111.000</s><span style="color:var(--color-accent-700);font-weight:600">10% OFF en la web</span></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;font-size:15px">
 <sc-if value="{{ cyberOff }}" hint-placeholder-val="{{ false }}"><div>o <strong>hasta 6 cuotas sin interés</strong></div></sc-if>
-<sc-if value="{{ cyberOn }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="background:#0a0a0a;color:{{ evAccent }};font-size:11px;font-weight:800;letter-spacing:0.12em;padding:4px 8px">{{ evNameUp }}</span><span>o <strong>hasta 6 cuotas sin interés de $14.166,67</strong></span></div></sc-if>
-<div>o <strong>$80.750 por transferencia</strong> <span style="color:var(--color-accent-700);font-weight:600">(5% OFF)</span></div>
+<sc-if value="{{ cyberOn }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="background:#0a0a0a;color:{{ evAccent }};font-size:11px;font-weight:800;letter-spacing:0.12em;padding:4px 8px">{{ evNameUp }}</span><span>o <strong>hasta 6 cuotas sin interés de $16.650</strong></span></div></sc-if>
+<div>o <strong>$94.905 por transferencia</strong> <span style="color:var(--color-accent-700);font-weight:600">(5% OFF)</span></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--color-divider);padding-top:20px">
 <div style="font-size:13px;font-weight:600">Color: {{ colorName }}</div>
@@ -894,7 +894,7 @@ class Component extends DCLogic {
       showPromo: this.props.showPromo ?? true,
       ...(() => {
         const fmt = v => (v = Math.round(v * 100) / 100, '$' + v.toLocaleString('es-AR', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }));
-        const P = 85000, q = this.state.buyQty || 1;
+        const P = 99900, q = this.state.buyQty || 1;
         // cada color tiene su propio link de carrito en Tiendanube (el número final es la cantidad)
         // cada pulsera puede tener su color; se arma un solo link con todos: id-cantidad,id-cantidad
         const c0 = this.state.color || 0, cols = (this.state.buyCols || [c0, c0, c0]).slice(0, q);
