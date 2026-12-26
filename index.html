@@ -370,6 +370,7 @@ a:hover{color:#b9cffa}
 <h2 style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.03em;line-height:1;margin:0">Sumá la correa para el bíceps</h2>
 <p style="margin:0;font-size:16px;line-height:1.5;opacity:0.85;text-wrap:pretty">Llevá tu STARK en el brazo en lugar de la muñeca. Correa gris y negra, se vende sola para quienes ya tienen la pulsera.</p>
 <div style="font-family:var(--font-heading);font-weight:800;font-size:48px;letter-spacing:-0.03em;line-height:1">{{ correaPrecio }}</div>
+<div style="display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.4"><div>+ envío, lo calculás en el carrito con tu código postal</div><div style="color:#85aaf1;font-weight:600">🚚 Envío gratis en compras de más de $40.000</div></div>
 <a class="btn btn-primary" href="{{ correaUrl }}" onClick="{{ correaBuy }}" style="padding:16px 20px;font-size:17px;justify-content:space-between;min-height:44px">Comprar solo la correa <span>→</span></a>
 <div style="font-size:13px;opacity:0.8;line-height:1.4">No incluye la pulsera. Si comprás la pulsera STARK, la correa ya viene en la caja.</div>
 </div>
@@ -481,7 +482,7 @@ a:hover{color:#b9cffa}
 
 <footer data-screen-label="Footer" style="background:#151920;color:#f2f4f7">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));background:#0d2247;border-bottom:2px solid rgba(242,244,247,0.18)">
-<div style="padding:24px;display:flex;align-items:center;gap:14px;border-right:2px solid rgba(242,244,247,0.18)"><span style="font-size:32px">🚚</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">Envío gratis</div><div style="font-size:13px;opacity:0.75">A todo el país</div></div></div>
+<div style="padding:24px;display:flex;align-items:center;gap:14px;border-right:2px solid rgba(242,244,247,0.18)"><span style="font-size:32px">🚚</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">Envío gratis</div><div style="font-size:13px;opacity:0.75">En compras de más de $40.000</div></div></div>
 <div style="padding:24px;display:flex;align-items:center;gap:14px;border-right:2px solid rgba(242,244,247,0.18)"><span style="font-size:32px">🛡️</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">30 días de garantía</div><div style="font-size:13px;opacity:0.75">10 días si ya la usaste</div></div></div>
 <div style="padding:24px;display:flex;align-items:center;gap:14px;border-right:2px solid rgba(242,244,247,0.18)"><span style="font-size:32px">💳</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">Hasta {{ cuotasN }} cuotas sin interés</div><div style="font-size:13px;opacity:0.75">Pagá como quieras</div></div></div>
 <div style="padding:24px;display:flex;align-items:center;gap:14px"><span style="font-size:32px">🔥</span><div><div style="font-family:var(--font-heading);font-weight:800;font-size:17px">10% OFF en la web</div><div style="font-size:13px;opacity:0.75">Comprando online</div></div></div>
@@ -659,7 +660,7 @@ a:hover{color:#b9cffa}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;showPromo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;cyberMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;on&quot;,&quot;off&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'on'|'off'&quot;,&quot;section&quot;:&quot;Cyber Monday&quot;},&quot;cyberCode&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;CYBERSTARK&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cartel de regalo&quot;},&quot;cyberGift&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cartel de regalo&quot;},&quot;leadEndpoint&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cartel de regalo&quot;}}">
 // Correa para el bíceps, vendida sola. cart = id de la variante en Tiendanube; si está vacío, la sección no se muestra.
-const CORREA = { cart: '', precio: 19900 };
+const CORREA = { cart: '1666542666', precio: 19900 };
 // Eventos de promo (horario Argentina = UTC-3). Cada uno se muestra solo hasta su "end".
 const PROMO_EVENTS = [
   { id: 'bw', name: 'Black Week', end: Date.UTC(2026, 10, 27, 3, 0, 0), d2: 0.20, d3: 0.35, t3: 0.18, max: '35%', accent: '#C6FF3D', web: 'assets/blackweek-banner.png', mob: 'assets/blackweek-banner-mobile.png' }, // hasta el 26/11/2026 23:59
@@ -759,7 +760,7 @@ class Component extends DCLogic {
       ['Producto', '¿Cuánto dura la batería?', 'Tiene batería de larga duración para que la uses varios días, incluso de noche, sin estar cargándola todo el tiempo.'],
       ['Producto', '¿Por qué no tiene pantalla?', 'Para que no te distraiga. La pulsera mide todo el día y ves tus datos en la app cuando quieras.'],
       ['Compra', '¿Cómo pago?', 'En nuestra tienda online, con 10% OFF o hasta en 6 cuotas sin interés.'],
-      ['Envío y garantía', '¿Hacen envíos a todo el país?', 'Sí, el envío es gratis a toda Argentina.'],
+      ['Envío y garantía', '¿Hacen envíos a todo el país?', 'Sí, enviamos a toda Argentina. El envío es gratis en compras de más de $40.000, así que la pulsera STARK siempre viaja gratis. Si comprás solo la correa para el bíceps, el envío va aparte y lo calculás en el carrito con tu código postal.'],
       ['Envío y garantía', '¿Qué pasa si no me convence?', 'Tenés 30 días de garantía. Si ya la usaste, tenés 10 días para devolverla.']
     ];
     const fcat = this.state.fcat || 'Todas';
@@ -783,7 +784,7 @@ class Component extends DCLogic {
     const cyberOn = !!ev;
     const pct = x => Math.round(x * 100) + '% OFF';
     const evPromo = ev ? '2da pulsera al ' + pct(ev.d2) + ' · 3ra al ' + pct(ev.d3) : '';
-    const msgs = ev ? [ev.name.toUpperCase() + ' · Hasta ' + ev.max + ' OFF', 'Hasta 6 cuotas sin interés', evPromo, '10% OFF comprando en la web', 'Envío gratis a todo el país', '30 días de garantía'] : ['10% OFF comprando en la web', 'Hasta 6 cuotas sin interés', 'Envío gratis a todo el país', '30 días de garantía'];
+    const msgs = ev ? [ev.name.toUpperCase() + ' · Hasta ' + ev.max + ' OFF', 'Hasta 6 cuotas sin interés', evPromo, '10% OFF comprando en la web', 'Envío gratis en compras de más de $40.000', '30 días de garantía'] : ['10% OFF comprando en la web', 'Hasta 6 cuotas sin interés', 'Envío gratis en compras de más de $40.000', '30 días de garantía'];
     const evKey = ev ? ev.id : 'none';
     if (this._evKey !== evKey) { this._evKey = evKey; this._marquee = null; this._cyberCd = ev ? React.createElement(CyberCountdown, { key: ev.id, end: ev.end, accent: ev.accent, onEnd: () => this.forceUpdate() }) : null; }
     const group = k => h('div', { key: k, style: { display: 'flex', gap: 48, paddingRight: 48, flex: 'none' } },
@@ -881,7 +882,7 @@ class Component extends DCLogic {
         { icon: '⏱️', big: 'Monitoreo 24/7', small: 'Día y noche' },
         { icon: '📵', big: 'Sin pantallas', small: 'Cero distracciones' },
         { icon: '💎', big: 'Pago único', small: 'Sin membresía' },
-        { icon: '🚚', big: 'Envío gratis', small: 'A todo el país' }
+        { icon: '🚚', big: 'Envío gratis', small: 'Desde $40.000' }
       ],
       benefits: BEN.map((b, i) => ({ ...b, n: '0' + (i + 1), active: i === ben, size: i === ben ? '28px' : '20px', op: i === ben ? 1 : 0.5,
         bar: i === ben ? h('div', { key: 'bar' + ben + '-' + (this._benTick || 0), style: { height: 2, background: 'var(--color-accent)', transformOrigin: 'left', animation: 'starkBar 5s linear forwards' } }) : null,
@@ -909,7 +910,7 @@ class Component extends DCLogic {
         { name: 'Rocío Taborda', initials: 'RT', tag: 'Uso diario', quote: 'Me encantó la pulsera. La uso todos los días y es súper cómoda.' }
       ]),
       guarantees: [
-        { big: 'Gratis', title: 'Envío a todo el país', body: 'Te la mandamos sin costo a cualquier punto de Argentina.' },
+        { big: 'Gratis', title: 'Envío a todo el país', body: 'Tu pulsera viaja sin costo a cualquier punto de Argentina. Envío gratis en compras de más de $40.000.' },
         { big: '30 días', title: 'Garantía', body: 'Tenés 30 días de garantía desde que la recibís.' },
         { big: '10 días', title: 'Devolución con uso', body: 'Si ya la usaste, tenés 10 días para devolverla.' }
       ],
