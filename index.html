@@ -364,7 +364,22 @@ a:hover{color:#b9cffa}
 <sc-if value="{{ correaOn }}" hint-placeholder-val="{{ true }}">
 <section id="correa" data-screen-label="Correa bíceps" style="border-bottom:2px solid var(--color-divider);background:#0d2247;color:#f2f4f7;--color-divider:rgba(242,244,247,0.22);padding:clamp(40px,6vw,72px) 24px">
 <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px);align-items:center">
-<img src="assets/correa-biceps.jpg" alt="Correa STARK para el bíceps, gris y negra" loading="lazy" style="display:block;width:min(72%,300px);height:auto;margin:0 auto;border:2px solid var(--color-divider)">
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0;width:100%;max-width:560px;margin:0 auto">
+<div onTouchStart="{{ kTouchStart }}" onTouchEnd="{{ kTouchEnd }}" style="position:relative;overflow:hidden;width:100%;aspect-ratio:1/1;background:#0b1424;border:2px solid var(--color-divider);touch-action:pan-y">
+<sc-for list="{{ kFotos }}" as="k" hint-placeholder-count="6">
+<img src="{{ k.src }}" alt="{{ k.alt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:{{ k.op }};transition:opacity .25s ease;pointer-events:none">
+</sc-for>
+<sc-if value="{{ kArrows }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ kPrev }}" aria-label="Foto anterior de la correa" style="position:absolute;top:50%;left:12px;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(11,20,36,.55);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:24px;line-height:1;cursor:pointer;font-family:inherit" style-hover="background:rgba(31,98,216,.85)">‹</button>
+<button onClick="{{ kNext }}" aria-label="Foto siguiente de la correa" style="position:absolute;top:50%;right:12px;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(11,20,36,.55);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:24px;line-height:1;cursor:pointer;font-family:inherit" style-hover="background:rgba(31,98,216,.85)">›</button>
+</sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+<sc-for list="{{ kFotos }}" as="k" hint-placeholder-count="6">
+<button onClick="{{ k.go }}" aria-label="{{ k.ver }}" style="aspect-ratio:1/1;min-width:0;padding:0;background:#0b1424;border:2px solid {{ k.ring }};cursor:pointer;overflow:hidden"><img src="{{ k.mini }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+</sc-for>
+</div>
+</div>
 <div style="display:flex;flex-direction:column;gap:20px">
 <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#85aaf1;font-weight:600">¿Ya tenés tu STARK?</div>
 <h2 style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.03em;line-height:1;margin:0">Sumá la correa para el bíceps</h2>
@@ -660,7 +675,9 @@ a:hover{color:#b9cffa}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;showPromo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;cyberMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;on&quot;,&quot;off&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'on'|'off'&quot;,&quot;section&quot;:&quot;Cyber Monday&quot;},&quot;cyberCode&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;CYBERSTARK&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cartel de regalo&quot;},&quot;cyberGift&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cartel de regalo&quot;},&quot;leadEndpoint&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cartel de regalo&quot;}}">
 // Correa para el bíceps, vendida sola. cart = id de la variante en Tiendanube; si está vacío, la sección no se muestra.
-const CORREA = { cart: '1666542666', precio: 19900 };
+const CORREA = { cart: '1666542666', precio: 19900,
+  // fotos: assets/correa/1.jpg, 2.jpg... (y su miniatura N-mini.jpg), en este orden
+  fotos: ['Correa STARK en el bíceps mientras corrés', 'Tejido elástico y cierre con abrojo de la correa STARK', 'Correa STARK suave y transpirable', 'Cómo colocar la correa STARK en 4 pasos', 'Correa STARK para usar en el bíceps', 'Correa STARK para caminar, correr y entrenar'] };
 // Eventos de promo (horario Argentina = UTC-3). Cada uno se muestra solo hasta su "end".
 const PROMO_EVENTS = [
   { id: 'bw', name: 'Black Week', end: Date.UTC(2026, 10, 27, 3, 0, 0), d2: 0.20, d3: 0.35, t3: 0.18, max: '35%', accent: '#C6FF3D', web: 'assets/blackweek-banner.png', mob: 'assets/blackweek-banner-mobile.png' }, // hasta el 26/11/2026 23:59
@@ -868,6 +885,15 @@ class Component extends DCLogic {
           cyCopyTxt: this.state.cyCopied ? '¡Copiado!' : 'Copiar',
           cyCopy: () => { try { navigator.clipboard.writeText(code); } catch (_) {} this.setState({ cyCopied: true }); },
           cyBuy: () => { this.setState(s => ({ cyStep: 0, buyOpen: true, buyQty: 1, buyCols: [s.color || 0, s.color || 0, s.color || 0] })); document.body.style.overflow = 'hidden'; }
+        };
+      })(),
+      ...(() => {
+        const n = CORREA.fotos.length, ki = this.state.ki || 0, go = j => this.setState({ ki: (j + n) % n });
+        return {
+          kFotos: CORREA.fotos.map((alt, j) => ({ src: 'assets/correa/' + (j + 1) + '.jpg', mini: 'assets/correa/' + (j + 1) + '-mini.jpg', alt, ver: 'Ver foto ' + (j + 1) + ' de la correa', op: j === ki ? 1 : 0, ring: j === ki ? '#85aaf1' : 'transparent', go: () => go(j) })),
+          kArrows: (this.state.w || 1200) > 768, kPrev: () => go(ki - 1), kNext: () => go(ki + 1),
+          kTouchStart: e => { this._kx = e.touches[0].clientX; },
+          kTouchEnd: e => { if (this._kx == null) return; const dx = e.changedTouches[0].clientX - this._kx; this._kx = null; if (Math.abs(dx) > 40) go(ki + (dx < 0 ? 1 : -1)); }
         };
       })(),
       correaOn: !!CORREA.cart, correaPrecio: '$' + CORREA.precio.toLocaleString('es-AR'),
